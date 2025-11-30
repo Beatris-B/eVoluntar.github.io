@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolunConnect – Login Voluntar</title>
+<style>
+body {margin:0; font-family: Arial,sans-serif; background-color:#f7f9fb; display:flex; justify-content:center; align-items:center; height:100vh;}
+.form-container {max-width:400px; background:white; padding:30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.form-container h2 {text-align:center; color:#004e89; margin-bottom:20px;}
+.form-container input {width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc; font-size:14px;}
+.form-container button {width:100%; padding:12px; background-color:#00c4cc; color:white; font-size:16px; border:none; border-radius:8px; cursor:pointer;}
+.form-container button:hover {background-color:#009ea2;}
+.form-container p {text-align:center; font-size:14px;}
+.form-container a {color:#00c4cc; text-decoration:none;}
+.form-container a:hover {text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Login Voluntar</h2>
+<form action="dashboard-voluntar.html" method="POST">
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Parolă" required>
+<button type="submit">Autentificare</button>
+</form>
+<p>Nu ai cont? <a href="devino-voluntar.html">Înregistrează-te</a></p>
+<p><a href="login-as.html">Înapoi</a></p>
+</div>
+</body>
+</html>

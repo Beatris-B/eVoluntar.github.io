@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolunConnect – Devino Voluntar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fb;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {
+      text-align: center;
+      color: #004e89;
+      margin-bottom: 20px;
+    }
+    .form-container input, 
+    .form-container select, 
+    .form-container textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00c4cc;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .form-container button:hover {
+      background-color: #009ea2;
+    }
+    .form-container p {
+      text-align: center;
+      font-size: 14px;
+    }
+    .form-container a {
+      color: #118c91;
+      text-decoration: none;
+    }
+    .form-container a:hover {
+      text-decoration: underline;
+    }
+    /* Ascunde câmpul organizație inițial */
+    #organizatie-container {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Devino Voluntar</h2>
+    <form action="multumim.html" method="POST">
+      <input type="text" name="fullname" placeholder="Nume complet" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="tel" name="phone" placeholder="Telefon" required>
+      
+      <select id="oras" name="oras" required>
+        <option value="" disabled selected>Oraș</option>
+        <option value="Chisinau">Chișinău</option>
+        <option value="Balti">Bălți</option>
+        <option value="Cahul">Cahul</option>
+        <option value="Ungheni">Ungheni</option>
+      </select>
+
+      <div id="organizatie-container">
+        <select id="organizatie" name="organizatie" required>
+          <option value="" disabled selected>Organizație</option>
+        </select>
+      </div>
+
+      <textarea name="interese" placeholder="Interese și abilități" rows="4" required></textarea>
+
+      <button type="submit">Înregistrează-te</button>
+    </form>
+    <p>Ai deja cont? <a href="login-as.html">Login</a></p>
+  </div>
+
+  <script>
+    const orasSelect = document.getElementById('oras');
+    const organizatieContainer = document.getElementById('organizatie-container');
+    const organizatieSelect = document.getElementById('organizatie');
+
+    const organizatiiPeOras = {
+      "Chisinau": ["GreenPeace", "Crucea Roșie", "Club Local Chișinău"],
+      "Balti": ["Crucea Roșie Bălți", "Asociația Verde Bălți"],
+      "Cahul": ["Club Cultural Cahul", "Organizația Tineretului Cahul"],
+      "Ungheni": ["Fondul pt Tineri Ungheni", "UN-DE"]
+    };
+
+    orasSelect.addEventListener('change', function() {
+      const oras = this.value;
+      organizatieSelect.innerHTML = '<option value="" disabled selected>Organizație</option>';
+
+      if (organizatiiPeOras[oras]) {
+        organizatiiPeOras[oras].forEach(function(org) {
+          const option = document.createElement('option');
+          option.value = org;
+          option.text = org;
+          organizatieSelect.appendChild(option);
+        });
+        organizatieContainer.style.display = 'block';
+      } else {
+        organizatieContainer.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

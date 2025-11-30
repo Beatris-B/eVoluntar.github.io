@@ -1,0 +1,102 @@
+/* proiect.css */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7f9fb;
+}
+
+header {
+  background-color: #03a6d9;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 40px; /* spațiu între navbar și imagine */
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  background: url(https://imageio.forbes.com/specials-images/imageserve/65ad49201b8a4682439df59f/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds) center/cover no-repeat;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin: 0;
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9), 
+               -2px -2px 5px rgba(0, 0, 0, 0.7);
+
+}
+
+.hero p {
+  font-size: 20px;
+   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8),
+               -1px -1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.hero button {
+  margin-top: 20px;
+  background-color: #13cc32;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.section-title {
+  font-size: 28px;
+  margin: 40px 0 10px;
+  text-align: center;
+  color: #0069cc;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 40px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* animare lină */
+}
+
+.card:hover {
+  transform: translateY(-10px); /* ridică cardul */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* umbre mai mari */
+  cursor: pointer;
+}
+
+
+.card h3 {
+  margin: 10px 0;
+}
+
+footer {
+  background-color: #03a6d9;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
